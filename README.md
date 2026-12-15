@@ -12,6 +12,10 @@ of build results. These tables are stacked to generate a longitudinal record of
 build results available as parquet files. The data flow for the entire process is
 outlined in the diagram below. 
 
+Note that this process will continue only until the Bioconductor old build 
+process is impacting build status. We will turn this off once bioconductor
+builds are produced elsewhere. 
+
 ```mermaid
 flowchart TD
     %% =========================
