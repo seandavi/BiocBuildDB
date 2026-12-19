@@ -57,7 +57,7 @@ Lori Shepherd
 
 ``` r
 package_error_count("BiocFileCache")
-#> # A tibble: 432 × 6
+#> # A tibble: 474 × 6
 #>    node      version    stage    count_total count_error git_branch  
 #>    <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>       
 #>  1 machv2    2.0.0      buildbin           1           0 RELEASE_3_13
@@ -70,7 +70,7 @@ package_error_count("BiocFileCache")
 #>  8 tokay2    2.0.0      buildbin           1           0 RELEASE_3_13
 #>  9 tokay2    2.0.0      buildsrc           1           0 RELEASE_3_13
 #> 10 tokay2    2.0.0      checksrc           1           0 RELEASE_3_13
-#> # ℹ 422 more rows
+#> # ℹ 464 more rows
 package_error_count("BiocFileCache", branch="RELEASE_3_22")
 #> # A tibble: 22 × 6
 #>    node      version    stage    count_total count_error git_branch  
@@ -99,16 +99,17 @@ library(dplyr)
 devErrors <- package_error_count("BiocFileCache", branch="devel")
 ## can use package version number to filter to current devel
 devErrors |> filter(version == max(version))
-#> # A tibble: 9 × 6
-#>   node      version    stage    count_total count_error git_branch
-#>   <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>     
-#> 1 kjohnson3 3.3.0      buildsrc          15           0 devel     
-#> 2 kjohnson3 3.3.0      checksrc          15           0 devel     
-#> 3 kjohnson3 3.3.0      install           15           0 devel     
-#> 4 nebbiolo2 3.3.0      buildsrc          34           0 devel     
-#> 5 nebbiolo2 3.3.0      checksrc          34           1 devel     
-#> 6 nebbiolo2 3.3.0      install           34           0 devel     
-#> 7 taishan   3.3.0      buildsrc           1           0 devel     
-#> 8 taishan   3.3.0      checksrc           1           0 devel     
-#> 9 taishan   3.3.0      install            1           0 devel     
+#> # A tibble: 10 × 6
+#>    node      version    stage    count_total count_error git_branch
+#>    <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>     
+#>  1 kjohnson3 3.5.0      buildbin           8           0 devel     
+#>  2 kjohnson3 3.5.0      buildsrc           8           0 devel     
+#>  3 kjohnson3 3.5.0      checksrc           8           0 devel     
+#>  4 kjohnson3 3.5.0      install            8           0 devel     
+#>  5 kunpeng2  3.5.0      buildsrc           6           2 devel     
+#>  6 kunpeng2  3.5.0      checksrc           4           0 devel     
+#>  7 kunpeng2  3.5.0      install            6           0 devel     
+#>  8 nebbiolo1 3.5.0      buildsrc          16           0 devel     
+#>  9 nebbiolo1 3.5.0      checksrc          16           4 devel     
+#> 10 nebbiolo1 3.5.0      install           16           0 devel     
 ```

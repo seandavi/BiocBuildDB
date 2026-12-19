@@ -46,18 +46,19 @@ Lori Shepherd
 
 ``` r
 get_package_build_results("BiocFileCache")
-#> # A tibble: 9 × 9
-#>   package       node      stage    version status endedat             git_branch
-#>   <chr>         <chr>     <chr>    <chr>   <chr>  <dttm>              <chr>     
-#> 1 BiocFileCache kjohnson3 buildsrc 3.3.0   OK     2026-06-11 19:49:50 devel     
-#> 2 BiocFileCache kjohnson3 checksrc 3.3.0   OK     2026-06-11 22:57:11 devel     
-#> 3 BiocFileCache kjohnson3 install  3.3.0   OK     2026-06-11 19:05:39 devel     
-#> 4 BiocFileCache nebbiolo2 buildsrc 3.3.0   OK     2026-06-11 20:34:02 devel     
-#> 5 BiocFileCache nebbiolo2 checksrc 3.3.0   OK     2026-06-12 01:46:52 devel     
-#> 6 BiocFileCache nebbiolo2 install  3.3.0   OK     2026-06-11 19:09:24 devel     
-#> 7 BiocFileCache taishan   buildsrc 3.3.0   OK     2026-05-05 01:58:49 devel     
-#> 8 BiocFileCache taishan   checksrc 3.3.0   OK     2026-05-05 07:34:15 devel     
-#> 9 BiocFileCache taishan   install  3.3.0   OK     2026-05-04 23:33:02 devel     
+#> # A tibble: 10 × 9
+#>    package       node      stage   version status endedat             git_branch
+#>    <chr>         <chr>     <chr>   <chr>   <chr>  <dttm>              <chr>     
+#>  1 BiocFileCache kjohnson3 buildb… 3.5.0   OK     2026-12-17 21:56:13 devel     
+#>  2 BiocFileCache kjohnson3 builds… 3.5.0   OK     2026-12-17 20:20:58 devel     
+#>  3 BiocFileCache kjohnson3 checks… 3.5.0   OK     2026-12-17 21:25:10 devel     
+#>  4 BiocFileCache kjohnson3 install 3.5.0   OK     2026-12-17 20:07:06 devel     
+#>  5 BiocFileCache kunpeng2  builds… 3.5.0   OK     2026-12-17 22:04:18 devel     
+#>  6 BiocFileCache kunpeng2  checks… 3.5.0   OK     2026-12-18 04:35:12 devel     
+#>  7 BiocFileCache kunpeng2  install 3.5.0   OK     2026-12-17 20:06:31 devel     
+#>  8 BiocFileCache nebbiolo1 builds… 3.5.0   OK     2026-12-17 21:40:53 devel     
+#>  9 BiocFileCache nebbiolo1 checks… 3.5.0   ERROR  2026-12-18 02:16:07 devel     
+#> 10 BiocFileCache nebbiolo1 install 3.5.0   OK     2026-12-17 20:17:01 devel     
 #> # ℹ 2 more variables: git_last_commit <chr>, git_last_commit_date <dttm>
 get_package_build_results("BiocFileCache", branch="RELEASE_3_22")
 #> # A tibble: 22 × 9

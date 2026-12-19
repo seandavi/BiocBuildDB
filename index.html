@@ -74,6 +74,7 @@
 <h2 id="data-flow">Data flow<a class="anchor" aria-label="anchor" href="#data-flow"></a>
 </h2>
 <p>Each day, the Bioconductor build reports are processed to generate structured tables of build results. These tables are stacked to generate a longitudinal record of build results available as parquet files. The data flow for the entire process is outlined in the diagram below.</p>
+<p>Note that this process will continue only until the Bioconductor old build process is impacting build status. We will turn this off once bioconductor builds are produced elsewhere.</p>
 <pre class="mermaid"><code>flowchart TD
     %% =========================
     %% Phase A: Daily extraction

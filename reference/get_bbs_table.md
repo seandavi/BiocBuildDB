@@ -49,20 +49,20 @@ Lori Shepherd
 info <- get_bbs_table("info")
 #> Using cached table 'info'
 info
-#> # A tibble: 1,714,270 × 9
+#> # A tibble: 1,911,724 × 9
 #>    Package Version Maintainer MaintainerEmail git_url git_branch git_last_commit
 #>    <chr>   <chr>   <chr>      <chr>           <chr>   <chr>      <chr>          
-#>  1 a4      1.61.0  Laure Cou… laure.cougnaud… https:… devel      bb7aa77        
-#>  2 a4Base  1.61.0  Laure Cou… laure.cougnaud… https:… devel      8ed1f79        
-#>  3 a4Clas… 1.61.0  Laure Cou… laure.cougnaud… https:… devel      e8a308b        
-#>  4 a4Core  1.61.0  Laure Cou… laure.cougnaud… https:… devel      bab9e56        
-#>  5 a4Prep… 1.61.0  Laure Cou… laure.cougnaud… https:… devel      db56b19        
-#>  6 a4Repo… 1.61.0  Laure Cou… laure.cougnaud… https:… devel      9309d3b        
-#>  7 ABarray 1.81.0  Yongming … sunya at appli… https:… devel      196750a        
-#>  8 abseqR  1.31.0  JiaHong F… jiahfong at gm… https:… devel      b7b630e        
-#>  9 ABSSeq  1.67.0  Wentao Ya… wyang at zoolo… https:… devel      a18cc3f        
-#> 10 acde    1.43.0  Juan Pabl… jpacostar at u… https:… devel      847deff        
-#> # ℹ 1,714,260 more rows
+#>  1 annota… 1.37.0  Bioconduc… maintainer at … https:… devel      77a311d        
+#>  2 arrays  1.39.0  Bioconduc… maintainer at … https:… devel      20e33cd        
+#>  3 BP4RNA… 1.23.0  Shanwen S… sunshanwen at … https:… devel      c76cfd2        
+#>  4 CAGEWo… 1.29.0  Malte Tho… maltethodberg … https:… devel      dcacfde        
+#>  5 chipse… 1.37.0  Aaron Lun  infinite.monke… https:… devel      4316cbe        
+#>  6 csawUs… 1.29.0  Aaron Lun  infinite.monke… https:… devel      1a71265        
+#>  7 cytofW… 1.37.0  Mark D. R… mark.robinson … https:… devel      bd00dfc        
+#>  8 EGSEA1… 1.37.0  Matthew R… mritchie at we… https:… devel      61bf37a        
+#>  9 ExpHun… 1.21.0  James Per… jimrperkins at… https:… devel      b351f29        
+#> 10 Expres… 1.39.0  Karthikey… karthikeyanm60… https:… devel      1a71bf2        
+#> # ℹ 1,911,714 more rows
 #> # ℹ 2 more variables: git_last_commit_date <dttm>, report_md5 <chr>
 
 library(dplyr)

@@ -21,18 +21,18 @@ Sean Davis \<seandavi@gmail.com\>
 ``` r
 res = reports_last_mod_table()
 res
-#> # A tibble: 126 × 2
+#> # A tibble: 130 × 2
 #>    url                                                       last_modified      
 #>    <chr>                                                     <dttm>             
-#>  1 https://bioconductor.org/checkResults/3.24/bioc-LATEST/r… 2026-10-21 16:50:49
-#>  2 https://bioconductor.org/checkResults/3.24/bioc-gpu-LATE… 2026-10-22 13:27:34
-#>  3 https://bioconductor.org/checkResults/3.24/data-annotati… 2026-10-21 12:00:03
-#>  4 https://bioconductor.org/checkResults/3.24/data-experime… 2026-10-20 20:23:47
-#>  5 https://bioconductor.org/checkResults/3.24/workflows-LAT… 2026-10-20 21:25:39
-#>  6 https://bioconductor.org/checkResults/3.24/books-LATEST/… 2026-10-21 19:48:48
-#>  7 https://bioconductor.org/checkResults/3.24/bioc-longtest… 2026-10-18 04:31:32
-#>  8 https://bioconductor.org/checkResults/3.23/bioc-LATEST/r… 2026-10-21 16:50:42
-#>  9 https://bioconductor.org/checkResults/3.23/bioc-gpu-LATE… 2026-10-21 18:28:15
-#> 10 https://bioconductor.org/checkResults/3.23/data-annotati… 2026-10-21 12:00:03
-#> # ℹ 116 more rows
+#>  1 https://bioconductor.org/checkResults/3.25/bioc-LATEST/r… 2026-12-18 19:56:00
+#>  2 https://bioconductor.org/checkResults/3.25/data-experime… 2026-12-17 20:28:22
+#>  3 https://bioconductor.org/checkResults/3.25/workflows-LAT… 2026-12-18 22:24:28
+#>  4 https://bioconductor.org/checkResults/3.25/books-LATEST/… 2026-12-18 19:55:42
+#>  5 https://bioconductor.org/checkResults/3.24/bioc-LATEST/r… 2026-12-18 19:55:59
+#>  6 https://bioconductor.org/checkResults/3.24/bioc-gpu-LATE… 2026-12-19 08:25:49
+#>  7 https://bioconductor.org/checkResults/3.24/data-annotati… 2026-12-16 12:27:25
+#>  8 https://bioconductor.org/checkResults/3.24/data-experime… 2026-12-17 23:29:24
+#>  9 https://bioconductor.org/checkResults/3.24/workflows-LAT… 2026-12-15 22:25:39
+#> 10 https://bioconductor.org/checkResults/3.24/books-LATEST/… 2026-12-18 20:43:46
+#> # ℹ 120 more rows
 ```

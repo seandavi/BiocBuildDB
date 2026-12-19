@@ -97,7 +97,7 @@ Bioconductor releases:
 # Get release information for BiocFileCache
 bfc_releases <- get_package_release_info("BiocFileCache")
 bfc_releases
-#> # A tibble: 12 × 5
+#> # A tibble: 13 × 5
 #>    Package       Version git_branch   git_last_commit git_last_commit_date
 #>    <chr>         <chr>   <chr>        <chr>           <dttm>              
 #>  1 BiocFileCache 2.0.0   RELEASE_3_13 280a8f9         2021-05-19 16:26:36 
@@ -110,8 +110,9 @@ bfc_releases
 #>  8 BiocFileCache 2.14.0  RELEASE_3_20 66862c5         2024-10-29 15:18:07 
 #>  9 BiocFileCache 2.16.2  RELEASE_3_21 22fec96         2025-08-25 12:44:02 
 #> 10 BiocFileCache 3.0.0   RELEASE_3_22 81fd6e0         2025-10-29 15:37:29 
-#> 11 BiocFileCache 3.2.0   RELEASE_3_23 6283a0f         2026-04-28 12:45:18 
-#> 12 BiocFileCache 3.3.0   devel        20482da         2026-04-28 12:45:18
+#> 11 BiocFileCache 3.2.0   RELEASE_3_23 6283a0f         2026-04-28 13:45:18 
+#> 12 BiocFileCache 3.4.0   RELEASE_3_24 a9b205a         2026-11-23 22:38:46 
+#> 13 BiocFileCache 3.5.0   devel        fef8331         2026-11-23 22:38:46
 ```
 
 This shows:
@@ -136,7 +137,7 @@ builds:
 # Get error counts for BiocFileCache
 bfc_errors <- package_error_count("BiocFileCache")
 bfc_errors
-#> # A tibble: 432 × 6
+#> # A tibble: 474 × 6
 #>    node      version    stage    count_total count_error git_branch  
 #>    <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>       
 #>  1 machv2    2.0.0      buildbin           1           0 RELEASE_3_13
@@ -149,7 +150,7 @@ bfc_errors
 #>  8 tokay2    2.0.0      buildbin           1           0 RELEASE_3_13
 #>  9 tokay2    2.0.0      buildsrc           1           0 RELEASE_3_13
 #> 10 tokay2    2.0.0      checksrc           1           0 RELEASE_3_13
-#> # ℹ 422 more rows
+#> # ℹ 464 more rows
 
 # Filter to a specific branch
 bfc_errors_release <- package_error_count("BiocFileCache", branch = "RELEASE_3_22")
@@ -200,18 +201,19 @@ dev_errors <- package_error_count("BiocFileCache", branch = "devel")
 
 # Filter to current devel version
 dev_errors |> filter(version == max(version))
-#> # A tibble: 9 × 6
-#>   node      version    stage    count_total count_error git_branch
-#>   <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>     
-#> 1 kjohnson3 3.3.0      buildsrc          15           0 devel     
-#> 2 kjohnson3 3.3.0      checksrc          15           0 devel     
-#> 3 kjohnson3 3.3.0      install           15           0 devel     
-#> 4 nebbiolo2 3.3.0      buildsrc          34           0 devel     
-#> 5 nebbiolo2 3.3.0      checksrc          34           1 devel     
-#> 6 nebbiolo2 3.3.0      install           34           0 devel     
-#> 7 taishan   3.3.0      buildsrc           1           0 devel     
-#> 8 taishan   3.3.0      checksrc           1           0 devel     
-#> 9 taishan   3.3.0      install            1           0 devel
+#> # A tibble: 10 × 6
+#>    node      version    stage    count_total count_error git_branch
+#>    <chr>     <pckg_vrs> <chr>          <int>       <int> <chr>     
+#>  1 kjohnson3 3.5.0      buildbin           8           0 devel     
+#>  2 kjohnson3 3.5.0      buildsrc           8           0 devel     
+#>  3 kjohnson3 3.5.0      checksrc           8           0 devel     
+#>  4 kjohnson3 3.5.0      install            8           0 devel     
+#>  5 kunpeng2  3.5.0      buildsrc           6           2 devel     
+#>  6 kunpeng2  3.5.0      checksrc           4           0 devel     
+#>  7 kunpeng2  3.5.0      install            6           0 devel     
+#>  8 nebbiolo1 3.5.0      buildsrc          16           0 devel     
+#>  9 nebbiolo1 3.5.0      checksrc          16           4 devel     
+#> 10 nebbiolo1 3.5.0      install           16           0 devel
 ```
 
 ## Exploratory Data Analysis
@@ -237,22 +239,23 @@ package_counts <- info |>
 
 # Display the counts
 package_counts
-#> # A tibble: 13 × 2
+#> # A tibble: 14 × 2
 #>    git_branch   n_packages
 #>    <chr>             <int>
-#>  1 devel              3140
-#>  2 RELEASE_3_23       2915
-#>  3 RELEASE_3_22       2885
-#>  4 RELEASE_3_21       2859
-#>  5 RELEASE_3_19       2816
-#>  6 RELEASE_3_20       2807
-#>  7 RELEASE_3_18       2778
-#>  8 RELEASE_3_17       2723
-#>  9 RELEASE_3_16       2670
-#> 10 RELEASE_3_15       2622
-#> 11 RELEASE_3_14       2528
-#> 12 RELEASE_3_13       2475
-#> 13 master               33
+#>  1 devel              3306
+#>  2 RELEASE_3_24       3056
+#>  3 RELEASE_3_23       2944
+#>  4 RELEASE_3_22       2885
+#>  5 RELEASE_3_21       2859
+#>  6 RELEASE_3_19       2816
+#>  7 RELEASE_3_20       2807
+#>  8 RELEASE_3_18       2778
+#>  9 RELEASE_3_17       2723
+#> 10 RELEASE_3_16       2670
+#> 11 RELEASE_3_15       2622
+#> 12 RELEASE_3_14       2528
+#> 13 RELEASE_3_13       2475
+#> 14 master               33
 
 # Visualize package counts by branch
 ggplot(package_counts, aes(x = reorder(git_branch, n_packages), y = n_packages)) +
@@ -287,10 +290,10 @@ status_counts
 #> # A tibble: 4 × 2
 #>   status          n
 #>   <chr>       <int>
-#> 1 OK       14461974
-#> 2 WARNINGS   718353
-#> 3 ERROR      475727
-#> 4 TIMEOUT     18630
+#> 1 OK       15333358
+#> 2 WARNINGS   764140
+#> 3 ERROR      541174
+#> 4 TIMEOUT     22842
 
 # Visualize status distribution
 ggplot(status_counts, aes(x = reorder(status, n), y = n)) +
@@ -346,14 +349,14 @@ head(error_rates, 10)
 #> # A tibble: 10 × 4
 #>    node      error_count   total error_rate
 #>    <chr>           <int>   <int>      <dbl>
-#>  1 kakapo1           317    1574      20.1 
-#>  2 amarone           281    2023      13.9 
+#>  1 kakapo1           342    1757      19.5 
+#>  2 amarone           396    2352      16.8 
 #>  3 riesling1          12      88      13.6 
-#>  4 biocgpu           373    3902       9.56
-#>  5 kunpeng2        55629  925634       6.01
-#>  6 taishan         56162  950813       5.91
-#>  7 kjohnson3      115871 2919399       3.97
-#>  8 nebbiolo1       77941 2616827       2.98
+#>  4 biocgpu           410    4517       9.08
+#>  5 kunpeng2        63441 1060084       5.98
+#>  6 taishan         59622 1038060       5.74
+#>  7 kjohnson3      146794 2969651       4.94
+#>  8 nebbiolo1       90035 2867650       3.14
 #>  9 kjohnson2         251    8628       2.91
 #> 10 palomino3       11216  436957       2.57
 ```
@@ -374,14 +377,14 @@ stage_failures
 #> # A tibble: 8 × 3
 #>   stage    status       n
 #>   <chr>    <chr>    <int>
-#> 1 buildsrc ERROR   247396
-#> 2 checksrc ERROR   129746
-#> 3 install  ERROR    92735
-#> 4 checksrc TIMEOUT   9909
-#> 5 buildsrc TIMEOUT   8632
-#> 6 buildbin ERROR     5850
+#> 1 buildsrc ERROR   280613
+#> 2 checksrc ERROR   141400
+#> 3 install  ERROR   112040
+#> 4 checksrc TIMEOUT  13181
+#> 5 buildsrc TIMEOUT   9571
+#> 6 buildbin ERROR     7121
 #> 7 buildbin TIMEOUT     57
-#> 8 install  TIMEOUT     32
+#> 8 install  TIMEOUT     33
 
 # Visualize
 ggplot(stage_failures, aes(x = stage, y = n, fill = status)) +
@@ -420,16 +423,16 @@ head(package_errors, 10)
 #> # A tibble: 10 × 2
 #>    package    total_errors
 #>    <chr>             <int>
-#>  1 lapmix             2254
-#>  2 netZooR            2097
-#>  3 ChemmineOB         1726
-#>  4 hypeR              1700
-#>  5 ccfindR            1604
-#>  6 XNAString          1566
-#>  7 Repitools          1554
-#>  8 slalom             1523
-#>  9 gpuMagic           1508
-#> 10 ADAPT              1505
+#>  1 netZooR            2283
+#>  2 lapmix             2254
+#>  3 ChemmineOB         1785
+#>  4 hypeR              1745
+#>  5 ccfindR            1660
+#>  6 slalom             1567
+#>  7 XNAString          1566
+#>  8 Repitools          1554
+#>  9 ADAPT              1521
+#> 10 gpuMagic           1508
 ```
 
 ### Maintainer Analysis
@@ -453,16 +456,16 @@ head(maintainer_packages, 10)
 #> # A tibble: 10 × 3
 #>    Maintainer                      n_packages packages                          
 #>    <chr>                                <int> <chr>                             
-#>  1 Bioconductor Package Maintainer         72 annotate, AnnotationDbi, Annotati…
-#>  2 Aaron Lun                               68 alabaster.base, alabaster.bumpy, …
+#>  1 Bioconductor Package Maintainer         73 annotation, arrays, generegulatio…
+#>  2 Aaron Lun                               69 chipseqDB, csawUsersGuide, simple…
 #>  3 Hervé Pagès                             27 BiocGenerics, Biostrings, BSgenom…
 #>  4 Marcel Ramos                            27 AnVIL, AnVILAz, AnVILBase, AnVILG…
-#>  5 VJ Carey                                25 gwascat, ivygapSE, keggorthology,…
-#>  6 Laurent Gatto                           24 CTdata, hpar, MsDataHub, MsExperi…
-#>  7 Michael Love                            20 DESeq2, fishpond, nullranges, ply…
-#>  8 Jianhong Ou                             17 annoLinker, ATACseqQC, ATACseqTFE…
-#>  9 Guangchuang Yu                          16 ChIPseeker, clusterProfiler, DOSE…
-#> 10 Mike Smith                              16 BeadDataPackR, BiocWorkflowTools,…
+#>  5 Laurent Gatto                           26 CTdata, hpar, MsDataHub, MsExperi…
+#>  6 VJ Carey                                25 gwascat, ivygapSE, keggorthology,…
+#>  7 Michael Love                            21 rnaseqDTU, rnaseqGene, savingBioc…
+#>  8 Jianhong Ou                             19 annoLinker, ATACseqQC, ATACseqTFE…
+#>  9 Johannes Rainer                         17 AHMassBank, CompoundDb, ensembldb…
+#> 10 Guangchuang Yu                          16 ChIPseeker, clusterProfiler, DOSE…
 
 # Distribution of packages per maintainer
 ggplot(maintainer_packages, aes(x = n_packages)) +
